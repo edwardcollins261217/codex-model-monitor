@@ -1,0 +1,96 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Codex 模型监测" Background="#F5F7F9" Width="532" Height="670" MinWidth="480" MinHeight="540"
+ FontFamily="Microsoft YaHei UI" FontSize="13" Foreground="#152D38" WindowStartupLocation="CenterScreen"
+ UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+ <Window.Resources>
+  <Style TargetType="Button">
+   <Setter Property="Cursor" Value="Hand"/><Setter Property="Background" Value="#E6EBEF"/>
+   <Setter Property="Foreground" Value="#214253"/><Setter Property="Padding" Value="11,6"/>
+   <Setter Property="FontSize" Value="12"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border CornerRadius="6" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" Name="frame">
+     <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+    </Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="frame" Property="Opacity" Value="0.78"/></Trigger>
+     <Trigger Property="IsPressed" Value="True"><Setter TargetName="frame" Property="Opacity" Value="0.58"/></Trigger>
+     <Trigger Property="IsEnabled" Value="False"><Setter TargetName="frame" Property="Opacity" Value="0.42"/></Trigger>
+     <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="frame" Property="BorderThickness" Value="1"/><Setter TargetName="frame" Property="BorderBrush" Value="#247569"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="faint" TargetType="TextBlock"><Setter Property="Foreground" Value="#526875"/><Setter Property="FontSize" Value="12"/><Setter Property="VerticalAlignment" Value="Center"/></Style>
+  <Style x:Key="key" TargetType="TextBlock" BasedOn="{StaticResource faint}"><Setter Property="Margin" Value="0,4"/></Style>
+  <Style x:Key="val" TargetType="TextBlock"><Setter Property="TextTrimming" Value="CharacterEllipsis"/><Setter Property="VerticalAlignment" Value="Center"/><Setter Property="Margin" Value="0,4"/></Style>
+ </Window.Resources>
+ <Border Background="#F5F7F9" Padding="19,15,19,12">
+ <Grid>
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <StackPanel>
+   <DockPanel Margin="0,0,0,12">
+    <Button DockPanel.Dock="Right" Name="Refresh" Content="立即核对" Background="#135D57" Foreground="White"/>
+    <StackPanel Orientation="Horizontal">
+     <Border Background="#123E40" Width="30" Height="30" CornerRadius="8">
+       <Path HorizontalAlignment="Center" VerticalAlignment="Center" Stroke="#93F2D2" StrokeThickness="2" StrokeLineJoin="Round" Data="M0,10 L4,10 7,2 11,16 14,8 19,8"/>
+     </Border>
+     <TextBlock VerticalAlignment="Center" Margin="9,0" FontSize="18" FontWeight="SemiBold" Text="模型监测"/>
+     <TextBlock VerticalAlignment="Center" FontSize="12" Foreground="#5B717C" Text="Codex   /   1.1"/>
+    </StackPanel>
+   </DockPanel>
+   <DockPanel>
+    <Button DockPanel.Dock="Right" Name="Pin" Margin="8,0,0,0" Content="锁定" />
+    <ComboBox Name="Pick" Background="White" BorderBrush="#D6DEE2" VerticalContentAlignment="Center" Padding="7,5" FontSize="12" MaxDropDownHeight="320" ToolTip="选择对话后会锁定。也可以在此窗口按 Ctrl+V 粘贴对话链接。"/>
+   </DockPanel>
+   <DockPanel Margin="1,6,0,9">
+    <Button Name="Locate" DockPanel.Dock="Right" Content="粘贴对话链接" Padding="6,2" Background="Transparent" Foreground="#066B63" ToolTip="在 Codex 里按 Ctrl+Alt+L 复制本地对话链接，再点这里。"/>
+    <TextBlock Name="Mode" Style="{StaticResource faint}" TextTrimming="CharacterEllipsis" Text="正在读取本地记录…"/>
+   </DockPanel>
+  </StackPanel>
+  <StackPanel Grid.Row="1">
+   <Border Background="White" BorderBrush="#DFE5E9" BorderThickness="1" CornerRadius="12">
+    <StackPanel>
+    <Border Name="StatusBg" CornerRadius="11,11,0,0" Background="#E7EEF1" Padding="15,12">
+     <StackPanel>
+      <DockPanel>
+       <TextBlock Name="Time" DockPanel.Dock="Right" Style="{StaticResource faint}"/>
+       <Ellipse Name="Dot" Width="10" Height="10" Margin="0,0,8,0" Fill="#8D9CAB"/>
+       <TextBlock Name="Status" Text="正在核对" FontSize="18" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+      </DockPanel>
+      <TextBlock Name="Note" Margin="0,5,0,0" Style="{StaticResource faint}" TextWrapping="Wrap" MaxHeight="40" TextTrimming="CharacterEllipsis"/>
+     </StackPanel>
+    </Border>
+    <Grid Margin="15,8,15,9">
+     <Grid.ColumnDefinitions><ColumnDefinition Width="102"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+     <TextBlock Style="{StaticResource key}" Text="本轮执行" />
+     <TextBlock Name="Run" Grid.Column="1" FontSize="16" FontWeight="SemiBold" Style="{StaticResource val}"/>
+     <TextBlock Name="PrefLabel" Grid.Row="1" Style="{StaticResource key}" Text="会话设置"/>
+     <TextBlock Name="Pref" Grid.Row="1" Grid.Column="1" Style="{StaticResource val}"/>
+     <TextBlock Grid.Row="2" Style="{StaticResource key}" Text="计量记录"/>
+     <TextBlock Name="Used" Grid.Row="2" Grid.Column="1" Style="{StaticResource val}" />
+     <TextBlock Grid.Row="3" Style="{StaticResource key}" Text="服务端型号"/>
+     <TextBlock Name="Remote" Grid.Row="3" Grid.Column="1" Style="{StaticResource val}" />
+     <TextBlock Grid.Row="4" Style="{StaticResource key}" Text="换模事件"/>
+     <TextBlock Name="Route" Grid.Row="4" Grid.Column="1" Style="{StaticResource val}"/>
+     <TextBlock Grid.Row="5" Style="{StaticResource key}" Text="对照基准"/>
+     <DockPanel Grid.Row="5" Grid.Column="1">
+      <Button DockPanel.Dock="Right" Name="Base" Content="以本轮为准" Background="Transparent" Foreground="#066B63" Padding="4,2" />
+      <TextBlock Name="Expected" Style="{StaticResource val}"/>
+     </DockPanel>
+    </Grid>
+    </StackPanel>
+   </Border>
+   <TextBlock Text="计量型号可能沿用本轮配置。记录相符也无法排除后台换模。" Style="{StaticResource faint}" Margin="1,8,0,12"/>
+   <DockPanel Margin="1,0,0,7">
+    <TextBlock DockPanel.Dock="Right" Style="{StaticResource faint}" Text="点击查看该轮详情"/>
+    <TextBlock FontWeight="SemiBold" FontSize="14" Name="HistoryTitle" Text="本对话历史"/>
+   </DockPanel>
+  </StackPanel>
+  <ListBox Grid.Row="2" Name="History" BorderThickness="1" Background="White" BorderBrush="#DFE5E9" ScrollViewer.HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch" FontSize="12"/>
+  <DockPanel Grid.Row="3" Margin="0,10,0,0">
+   <Button Name="Quit" DockPanel.Dock="Right" Content="退出监测" Padding="8,4"/>
+   <TextBlock Name="Foot" Style="{StaticResource faint}" TextTrimming="CharacterEllipsis" />
+  </DockPanel>
+ </Grid>
+ </Border>
+</Window>
